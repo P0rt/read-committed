@@ -12,9 +12,9 @@ OR_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 class OpenRouter:
     def __init__(self, model="anthropic/claude-haiku-5.5", provider=None, temperature=0.0, max_tokens=400):
+        # The key may come from the environment or be added by the session's network proxy
+        # (then no Authorization header is sent from here).
         self.key = os.environ.get("OPENROUTER_API_KEY")
-        if not self.key:
-            raise RuntimeError("OPENROUTER_API_KEY is not set")
         self.model, self.provider, self.temperature, self.max_tokens = model, provider, temperature, max_tokens
 
     def chat(self, system, user):
@@ -24,7 +24,8 @@ class OpenRouter:
         if self.provider:
             body["provider"] = {"order": [self.provider], "allow_fallbacks": False}
         req = urllib.request.Request(OR_URL, json.dumps(body).encode(), method="POST",
-                                     headers={"Authorization": "Bearer " + self.key, "Content-Type": "application/json"})
+                                     headers=dict({"Content-Type": "application/json"},
+                                                  **({"Authorization": "Bearer " + self.key} if self.key else {})))
         for attempt in range(3):
             t = time.perf_counter()
             try:

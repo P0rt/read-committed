@@ -7,7 +7,7 @@ Cloud: https://api.mekodata.ai with MEKO_API_KEY (read from the environment, nev
 
 Every call is logged (method, path, status, ms, token_savings when present) so runs can be counted.
 """
-import http.client, json, os, socket, time, urllib.parse
+import http.client, json, os, socket, time, urllib.error, urllib.parse, urllib.request
 
 CLOUD_HOST = "api.mekodata.ai"
 
@@ -28,9 +28,8 @@ class Meko:
     def __init__(self, kind="local", sock=None, token=None, log=None, timeout=120):
         self.kind, self.sock, self.timeout = kind, sock, timeout
         if kind == "cloud":
+            # Either MEKO_API_KEY in the environment, or the session's network proxy adds the header.
             token = token or os.environ.get("MEKO_API_KEY")
-            if not token:
-                raise RuntimeError("MEKO_API_KEY is not set")
         self._token = token
         self.log = log if log is not None else []
 
@@ -40,15 +39,25 @@ class Meko:
         return http.client.HTTPSConnection(CLOUD_HOST, timeout=self.timeout)
 
     def call(self, method, path, body=None):
-        c = self._conn()
-        hdr = {"Authorization": "Bearer " + self._token, "Content-Type": "application/json",
-               "Accept": "application/json, text/event-stream"}
+        hdr = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
+        if self._token:
+            hdr["Authorization"] = "Bearer " + self._token
+        data = None if body is None else json.dumps(body).encode()
         t = time.perf_counter()
-        c.request(method, path, None if body is None else json.dumps(body), hdr)
-        r = c.getresponse()
-        raw, st = r.read(), r.status
+        if self.kind == "local":
+            c = self._conn()
+            c.request(method, path, data, hdr)
+            r = c.getresponse()
+            raw, st = r.read(), r.status
+            c.close()
+        else:  # urllib honours the HTTPS proxy of the session
+            req = urllib.request.Request("https://" + CLOUD_HOST + path, data, hdr, method=method)
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                    raw, st = r.read(), r.status
+            except urllib.error.HTTPError as e:
+                raw, st = e.read(), e.code
         ms = (time.perf_counter() - t) * 1000
-        c.close()
         try:
             j = json.loads(raw)
         except ValueError:
