@@ -45,7 +45,7 @@ def main():
             helped = r["correct"] or rng.random() < 0.10                # 10% false "helped"
             pending.append((i + 1 + rng.choice([3, 8]), r["note_id"], helped))
     os.makedirs(a.out, exist_ok=True)
-    name = "%s_s%d_n%d_%s" % (a.cond, a.stream, a.n, a.llm)
+    name = "%s_s%d_n%d_%s_%s" % (a.cond, a.stream, a.n, a.llm, a.engine or "none")
     calls = desk.calls
     summary = {"cond": a.cond, "stream": a.stream, "n": a.n, "llm": a.llm, "engine": a.engine if meko else None,
                "key_sha256": key_hash(key), "accuracy": sum(r["correct"] for r in rows) / len(rows),
