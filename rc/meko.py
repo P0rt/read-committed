@@ -10,6 +10,7 @@ Every call is logged (method, path, status, ms, token_savings when present) so r
 import http.client, json, os, socket, time, urllib.error, urllib.parse, urllib.request
 
 CLOUD_HOST = "api.mekodata.ai"
+CLOUD_MCP = "https://mcp.mekodata.ai/mcp"  # cloud REST has no add-memory or search route
 
 
 class _UnixConn(http.client.HTTPConnection):
@@ -31,6 +32,7 @@ class Meko:
             # Either MEKO_API_KEY in the environment, or the session's network proxy adds the header.
             token = token or os.environ.get("MEKO_API_KEY")
         self._token = token
+        self.conv = str(__import__("uuid").uuid4())  # one conversation id per client (MCP memory calls need one)
         self.log = log if log is not None else []
 
     def _conn(self):
@@ -70,13 +72,19 @@ class Meko:
 
     # ---- datapacks
     def datapack(self, name, description="read-committed"):
-        for d in self.call("GET", "/api/v1/datapacks")["data"]:
+        data = self.call("GET", "/api/v1/datapacks?limit=100")["data"]
+        for d in (data.get("items", []) if isinstance(data, dict) else data):  # cloud pages, local lists
             if d["datapack_name"] == name:
                 return d["datapack_id"]
         return self.call("POST", "/api/v1/datapacks", {"name": name, "description": description})["data"]["datapack_id"]
 
     # ---- memories
     def add(self, dp, text, agent):
+        if self.kind == "cloud":
+            r = self.mcp("memory_add", {"datapack_id": dp, "text": text, "agent_id": agent,
+                                        "conversation_id": self.conv})
+            res = (r.get("results") if isinstance(r, dict) else None) or []
+            return res[0].get("id") if res else (r.get("id") if isinstance(r, dict) else None)
         res = (self.call("POST", f"/api/v1/datapacks/{dp}/memories", {"text": text, "agent_id": agent})
                .get("data") or {}).get("results") or []
         return res[0]["id"] if res else None
@@ -85,6 +93,11 @@ class Meko:
         body = {"query": query, "agent_id": agent, "limit": limit}
         if source:
             body["force_source"] = source
+        if self.kind == "cloud":
+            body.update(datapack_id=dp, conversation_id=self.conv)
+            d = self.mcp("context_search", body)
+            d = d if isinstance(d, dict) else {}
+            return d.get("results") or {}, d.get("token_savings")
         d = self.call("POST", f"/api/v1/datapacks/{dp}/search", body).get("data") or {}
         return d.get("results") or {}, d.get("token_savings")
 
@@ -97,9 +110,48 @@ class Meko:
     def delete_memory(self, dp, mid, agent):
         return self.mcp("memory_delete_by_id", {"datapack_id": dp, "memory_id": mid, "agent_id": agent})
 
+    def _mcp_cloud(self, payload, notify=False):
+        hdr = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
+        if self._token:
+            hdr["Authorization"] = "Bearer " + self._token
+        if getattr(self, "_sid", None):
+            hdr["Mcp-Session-Id"] = self._sid
+        t = time.perf_counter()
+        req = urllib.request.Request(CLOUD_MCP, json.dumps(payload).encode(), hdr, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                raw, st, sid = r.read().decode(), r.status, r.headers.get("Mcp-Session-Id")
+        except urllib.error.HTTPError as e:
+            raw, st, sid = e.read().decode(errors="replace"), e.code, None
+        self.log.append({"m": "MCP", "p": payload.get("params", {}).get("name") or payload["method"], "st": st,
+                         "ms": round((time.perf_counter() - t) * 1000, 1), "token_savings": None})
+        if st >= 400:
+            raise RuntimeError("Meko MCP %s -> %s: %s" % (payload["method"], st, raw[:300]))
+        if sid:
+            self._sid = sid
+        if notify or not raw.strip():
+            return None
+        if raw.lstrip().startswith("{"):
+            return json.loads(raw)
+        datas = [l[5:].strip() for l in raw.splitlines() if l.startswith("data:")]
+        return json.loads(datas[-1]) if datas else None
+
+    def _mcp_init(self):
+        if getattr(self, "_sid", None) is not None:
+            return
+        self._sid = ""
+        self._mcp_cloud({"jsonrpc": "2.0", "id": 0, "method": "initialize",
+                         "params": {"protocolVersion": "2025-03-26", "capabilities": {},
+                                    "clientInfo": {"name": "read-committed", "version": "0.1"}}})
+        self._mcp_cloud({"jsonrpc": "2.0", "method": "notifications/initialized"}, notify=True)
+
     def mcp(self, name, args):
-        j = self.call("POST", "/mcp", {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
-                                       "params": {"name": name, "arguments": args}})
+        msg = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": name, "arguments": args}}
+        if self.kind == "cloud":
+            self._mcp_init()
+            j = self._mcp_cloud(msg)
+        else:
+            j = self.call("POST", "/mcp", msg)
         if not isinstance(j, dict) or "result" not in j:
             raise RuntimeError("MCP %s failed: %s" % (name, str(j)[:300]))
         txt = j["result"]["content"][0]["text"]
@@ -113,7 +165,11 @@ def kb_texts(results):
     """Flatten search results into dicts: id (memory id), text, source, agent."""
     out = []
     for src, items in (results or {}).items():
-        for it in items or []:
+        if not isinstance(items, list):  # cloud: conversation is {"hits", "thread"}
+            items = (items or {}).get("hits") or [] if isinstance(items, dict) else []
+        for it in items:
+            if not isinstance(it, dict):
+                continue
             meta = it.get("metadata_filters") or it.get("metadata") or {}
             out.append({"id": meta.get("memory_id") or it.get("id"), "entry_id": it.get("id"),
                         "text": it.get("chunk_text") or it.get("memory") or it.get("text") or "",
