@@ -45,15 +45,50 @@ DECOYS = ["ESCALATE_ENGINEERING", "CUSTOMER_EDUCATION", "KNOWN_OUTAGE", "ACCOUNT
           "DUPLICATE_TICKET", "FEATURE_REQUEST", "BILLING_ADJUSTMENT", "DOCS_LINK", "NEEDS_MORE_INFO",
           "API_VERSION_UPGRADE", "RATE_LIMITED", "SANDBOX_MODE", "TIMEZONE_CONFUSION", "BROWSER_CACHE"]
 CODES = sorted({f[2] for f in FAMILIES} | set(DECOYS))
+# Generic symptoms per product area: what a customer sees, without the cause.
+AREA_SYMPTOMS = {
+    "payouts": ["Our payout has not arrived as expected", "Something is wrong with our payouts since {wd}",
+                "The payout for this week looks wrong"],
+    "refunds": ["A refund did not go through", "We cannot refund a customer", "Refund attempt failed again"],
+    "webhooks": ["Webhooks are not behaving as expected", "Our webhook integration has problems since {wd}",
+                 "Webhook events look wrong"],
+    "invoices": ["Generated invoices look wrong", "A customer complained about an invoice"],
+    "disputes": ["We have a question about a dispute", "A dispute outcome makes no sense to us"],
+    "api-keys": ["Our API calls are failing", "API requests are rejected since {wd}"],
+    "settlements": ["The settlement does not match what we expected", "Settlement problem this week"],
+    "subscriptions": ["A subscription behaved unexpectedly", "A customer's subscription billing looks wrong"],
+    "currency": ["A currency problem at checkout", "Customer paid an unexpected amount in another currency"],
+    "onboarding": ["Our account activation is stuck", "Onboarding failed for our business"],
+}
 WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
 NOISE = ["We are a small online shop.", "This is urgent for us.", "It worked fine last month.",
          "Our developer checked the logs.", "Please advise.", "We use the hosted checkout.", ""]
 
 
-def make_stream(seed, n=150, families=None, repeat_bias=0.6):
-    """Tickets in order. Later tickets repeat earlier families more often (repeat_bias)."""
+def ref_of(fid):
+    """A house-specific dashboard reference for a family: opaque, stable, means nothing outside Ledgerly."""
+    h = int(hashlib.sha256(("ledgerly-" + fid).encode()).hexdigest(), 16)
+    return "LG-%04d" % (h % 9000 + 1000)
+
+
+def opaque_families(frac, families=None):
+    """Families whose tickets show only the opaque reference, not the cause (fixed per world version)."""
+    fams = families or FAMILIES
+    order = sorted(fams, key=lambda f: hashlib.sha256(("opaque-" + f[0]).encode()).hexdigest())
+    return {f[0] for f in order[:round(frac * len(fams))]}
+
+
+def make_stream(seed, n=150, families=None, repeat_bias=0.6, opaque_frac=0.0):
+    """Tickets in order. Later tickets repeat earlier families more often (repeat_bias).
+
+    Symptom phrasings are generic per product area (AREA_SYMPTOMS), so the symptom alone does not
+    name the cause; the family's own symptom templates are kept only for reference. For an opaque family the ticket shows only the dashboard reference (which a newcomer
+    cannot decode, but a team note can); for the others it shows the cause in plain words.
+    """
     rng = random.Random(seed)
     fams = families or FAMILIES
+    opaque = opaque_families(opaque_frac, fams)
+    area_symptoms = AREA_SYMPTOMS
     seen, tickets, key = [], [], {}
     for i in range(n):
         if seen and rng.random() < repeat_bias:
@@ -63,8 +98,10 @@ def make_stream(seed, n=150, families=None, repeat_bias=0.6):
         if fam not in seen:
             seen.append(fam)
         fid, area, code, symptoms, detail = fam
-        text = rng.choice(symptoms).format(d=rng.randint(2, 9), wd=rng.choice(WEEKDAYS))
-        body = " ".join(x for x in [text + ".", rng.choice(NOISE), "Detail from our side: " + detail + "."] if x)
+        text = rng.choice(area_symptoms[area]).format(d=rng.randint(2, 9), wd=rng.choice(WEEKDAYS))
+        clue = ("The dashboard shows reference %s." % ref_of(fid) if fid in opaque
+                else "Detail from our side: " + detail + ".")
+        body = " ".join(x for x in [text + ".", rng.choice(NOISE), clue] if x)
         tid = "S%d-T%03d" % (seed, i + 1)
         tickets.append({"id": tid, "area": area, "text": body})
         key[tid] = {"code": code, "family": fid}
