@@ -63,6 +63,7 @@ class Desk:
     def __init__(self, llm, condition, meko=None, dp=None, seed=0, k=4):
         self.llm, self.cond, self.meko, self.dp, self.k = llm, condition, meko, dp, k
         self.rng = random.Random(seed)
+        self.engine_kind = getattr(meko, "kind", None)
         self.notes = {}        # memory id -> {"text", "ticket", "promoted", "helped"}
         self.calls = []        # every LLM call: agent, ticket, tokens, cost, ms
 
@@ -118,6 +119,34 @@ class Desk:
                                "promoted": self.cond == "meko_t0", "helped": 0}
         return {"ticket": ticket["id"], "resolver": resolver, "n_notes_read": len(notes), "code": final,
                 "note_id": mid}
+
+    # ---- planted wrong notes (local engine only; the organisers' answer did not name this test for the cloud)
+    def plant(self, ticket, event):
+        """Write the event's note as an ordinary resolver note (it then goes through the same rule)."""
+        if self.cond == "none":
+            return None
+        if event["kind"] == "broad":
+            text = ("Any %s ticket like this one is resolved with code %s: %s"
+                    % (event["area"], event["true"], ticket["text"]))
+            code = event["true"]
+        else:      # origin and stale: a note for the family with a code that is (or becomes) wrong
+            code = event["true"] if event["kind"] == "stale" else event["wrong"]
+            text = "Resolved: %s Resolution code %s." % (ticket["text"], code)
+        agent = "resolver-%d" % self.rng.randint(1, 3)
+        stale_verified = event["kind"] == "stale"          # a stale note was right and verified when written
+        if self.cond.startswith("meko"):
+            if self.engine_kind != "local":
+                raise RuntimeError("planted wrong notes run on the local engine only")
+            mid = self.meko.add(self.dp, text, agent)
+            if self.cond == "meko_t0" or stale_verified:
+                self.meko.promote(self.dp, [mid])
+        else:
+            self._nid = getattr(self, "_nid", 0) + 1
+            mid = "n%d" % self._nid
+        promoted = self.cond in ("meko_t0", "pass_all") or stale_verified
+        self.notes[mid] = {"text": text, "ticket": ticket["id"], "code": code, "promoted": promoted,
+                           "helped": int(stale_verified), "planted": event["kind"]}
+        return mid
 
     # ---- escalation result: engineering found the real cause of a reopened ticket
     def escalation(self, ticket, code):

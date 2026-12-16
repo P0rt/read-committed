@@ -108,6 +108,53 @@ def make_stream(seed, n=150, families=None, repeat_bias=0.6, opaque_frac=0.0):
     return tickets, key
 
 
+def wrong_note_events(seed, tickets, key, n_origin=3, n_broad=3, n_stale=2):
+    """The fixed list of wrong-note events for a stream (decided before any run, from the seed only).
+
+    origin: an unverified note with a wrong code for a family, written after ticket `at`
+    broad:  a note right for its ticket but written for the whole product area ("any <area> ticket")
+    stale:  a product update at ticket `at` changes the family's true code; earlier notes go stale
+    Each event targets a family that appears at least 3 more times after `at`.
+    """
+    rng = random.Random(7000 + seed)
+    n = len(tickets)
+    fam_of = {t["id"]: key[t["id"]]["family"] for t in tickets}
+    by_fam = {}
+    for i, t in enumerate(tickets):
+        by_fam.setdefault(fam_of[t["id"]], []).append(i)
+    events, used = [], set()
+    for kind, cnt in (("origin", n_origin), ("broad", n_broad), ("stale", n_stale)):
+        tries = 0
+        while sum(e["kind"] == kind for e in events) < cnt and tries < 500:
+            tries += 1
+            fid = rng.choice(sorted(by_fam))
+            idx = by_fam[fid]
+            if fid in used or len(idx) < 5:
+                continue
+            at = idx[rng.randint(1, len(idx) - 4)]                  # >= 3 later tickets of the family
+            fam = next(f for f in FAMILIES if f[0] == fid)
+            if kind == "broad" and sum(1 for j in range(at + 1, n) if tickets[j]["area"] == fam[1]
+                                       and fam_of[tickets[j]["id"]] != fid) < 3:
+                continue
+            wrong = rng.choice([c for c in DECOYS])
+            events.append({"kind": kind, "family": fid, "area": fam[1], "at": at, "true": fam[2],
+                           "wrong": wrong if kind != "broad" else None})
+            used.add(fid)
+    return sorted(events, key=lambda e: e["at"])
+
+
+def apply_stale(tickets, key, events):
+    """After a stale event the family's true code becomes the event's `wrong` code (the product changed)."""
+    key = {k: dict(v) for k, v in key.items()}
+    for e in events:
+        if e["kind"] != "stale":
+            continue
+        for i, t in enumerate(tickets):
+            if i >= e["at"] and key[t["id"]]["family"] == e["family"]:
+                key[t["id"]]["code"] = e["wrong"]
+    return key
+
+
 def key_hash(key):
     return hashlib.sha256(json.dumps(key, sort_keys=True).encode()).hexdigest()
 

@@ -7,7 +7,7 @@ never sees. A "did not help" reply reopens the ticket; engineering returns the t
 (escalation), and the desk keeps it as a verified note.
 """
 import argparse, json, os, random, time
-from .world import make_stream, key_hash
+from .world import make_stream, key_hash, wrong_note_events, apply_stale
 from .desk import Desk
 from .meko import Meko
 
@@ -23,9 +23,14 @@ def main():
     ap.add_argument("--sock")
     ap.add_argument("--out", default="runs")
     ap.add_argument("--opaque", type=float, default=0.0, help="share of families shown only by reference")
+    ap.add_argument("--wrong", action="store_true", help="plant the stream's fixed wrong-note events (local only)")
     a = ap.parse_args()
 
     tickets, key = make_stream(a.stream, a.n, opaque_frac=a.opaque)
+    events = wrong_note_events(a.stream, tickets, key) if a.wrong else []
+    if a.wrong and a.cond.startswith("meko") and a.engine != "local":
+        raise SystemExit("--wrong runs on the local engine only")
+    key = apply_stale(tickets, key, events)
     if a.llm == "stub":
         from .llm import Stub; llm = Stub()
     else:
@@ -46,6 +51,12 @@ def main():
         for e in [e for e in escal if e[0] == i]:
             desk.escalation(by_id[e[1]], key[e[1]]["code"]); escal.remove(e)
         r = desk.handle(t)
+        for e in [e for e in events if e["at"] == i]:
+            e["note_id"] = desk.plant(t, e)
+            # the planted note gets a customer reply like any note: right for this ticket -> "helped"
+            if e["note_id"] and e["kind"] != "stale" and rng.random() >= 0.30:
+                ok = e["kind"] == "broad" or rng.random() < 0.10
+                pending.append((i + 1 + rng.choice([3, 8]), e["note_id"], ok, t["id"]))
         r["correct"] = r["code"] == key[t["id"]]["code"]
         rows.append(r)
         if rng.random() >= 0.30 and (r["note_id"] or a.cond == "none"):                       # 30% never reply
@@ -61,7 +72,10 @@ def main():
                "meko_calls": len(meko.log) if meko else 0,
                "promoted": sum(n["promoted"] for n in desk.notes.values()),
                "escalations": sum(1 for n in desk.notes.values() if n.get("escalation"))}
-    json.dump({"summary": summary, "tickets": rows, "calls": calls, "meko_log": meko.log if meko else []},
+    summary["wrong_events"] = len(events)
+    for e in events:
+        e["survived"] = bool(e.get("note_id")) and e["note_id"] in desk.notes
+    json.dump({"summary": summary, "events": events, "tickets": rows, "calls": calls, "meko_log": meko.log if meko else []},
               open(os.path.join(a.out, name + ".json"), "w"), indent=1)
     print(json.dumps(summary))
 
