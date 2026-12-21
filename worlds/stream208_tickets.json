@@ -1,0 +1,752 @@
+[
+ {
+  "id": "S208-T001",
+  "area": "webhooks",
+  "text": "Webhook events look wrong. Please advise. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S208-T002",
+  "area": "webhooks",
+  "text": "Webhook events look wrong. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S208-T003",
+  "area": "currency",
+  "text": "Customer paid an unexpected amount in another currency. This is urgent for us. Detail from our side: presentment currency not enabled on the account."
+ },
+ {
+  "id": "S208-T004",
+  "area": "webhooks",
+  "text": "Our webhook integration has problems since Thursday. It worked fine last month. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S208-T005",
+  "area": "webhooks",
+  "text": "Webhooks are not behaving as expected. Our developer checked the logs. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S208-T006",
+  "area": "currency",
+  "text": "Customer paid an unexpected amount in another currency. We use the hosted checkout. Detail from our side: presentment currency not enabled on the account."
+ },
+ {
+  "id": "S208-T007",
+  "area": "onboarding",
+  "text": "Our account activation is stuck. We use the hosted checkout. Detail from our side: business category is restricted."
+ },
+ {
+  "id": "S208-T008",
+  "area": "currency",
+  "text": "A currency problem at checkout. Please advise. Detail from our side: presentment currency not enabled on the account."
+ },
+ {
+  "id": "S208-T009",
+  "area": "currency",
+  "text": "Customer paid an unexpected amount in another currency. Our developer checked the logs. Detail from our side: presentment currency not enabled on the account."
+ },
+ {
+  "id": "S208-T010",
+  "area": "api-keys",
+  "text": "API requests are rejected since Thursday. We are a small online shop. Detail from our side: restricted key lacks the write scope."
+ },
+ {
+  "id": "S208-T011",
+  "area": "webhooks",
+  "text": "Webhook events look wrong. We use the hosted checkout. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S208-T012",
+  "area": "settlements",
+  "text": "Settlement problem this week. It worked fine last month. Detail from our side: currency conversion rounds per transaction."
+ },
+ {
+  "id": "S208-T013",
+  "area": "subscriptions",
+  "text": "A customer's subscription billing looks wrong. Our developer checked the logs. The dashboard shows reference LG-1629."
+ },
+ {
+  "id": "S208-T014",
+  "area": "currency",
+  "text": "A currency problem at checkout. It worked fine last month. Detail from our side: presentment currency not enabled on the account."
+ },
+ {
+  "id": "S208-T015",
+  "area": "refunds",
+  "text": "A refund did not go through. We use the hosted checkout. The dashboard shows reference LG-9557."
+ },
+ {
+  "id": "S208-T016",
+  "area": "refunds",
+  "text": "We cannot refund a customer. The dashboard shows reference LG-9557."
+ },
+ {
+  "id": "S208-T017",
+  "area": "onboarding",
+  "text": "Our account activation is stuck. This is urgent for us. Detail from our side: business category is restricted."
+ },
+ {
+  "id": "S208-T018",
+  "area": "refunds",
+  "text": "A refund did not go through. This is urgent for us. The dashboard shows reference LG-9557."
+ },
+ {
+  "id": "S208-T019",
+  "area": "api-keys",
+  "text": "API requests are rejected since Thursday. This is urgent for us. Detail from our side: restricted key lacks the write scope."
+ },
+ {
+  "id": "S208-T020",
+  "area": "onboarding",
+  "text": "Our account activation is stuck. Detail from our side: business category is restricted."
+ },
+ {
+  "id": "S208-T021",
+  "area": "currency",
+  "text": "A currency problem at checkout. This is urgent for us. Detail from our side: presentment currency not enabled on the account."
+ },
+ {
+  "id": "S208-T022",
+  "area": "refunds",
+  "text": "A refund did not go through. Our developer checked the logs. Detail from our side: available balance is below the refund amount."
+ },
+ {
+  "id": "S208-T023",
+  "area": "subscriptions",
+  "text": "A customer's subscription billing looks wrong. Our developer checked the logs. The dashboard shows reference LG-1629."
+ },
+ {
+  "id": "S208-T024",
+  "area": "payouts",
+  "text": "The payout for this week looks wrong. Please advise. Detail from our side: account review banner is shown."
+ },
+ {
+  "id": "S208-T025",
+  "area": "onboarding",
+  "text": "Onboarding failed for our business. It worked fine last month. Detail from our side: uploaded document is unreadable."
+ },
+ {
+  "id": "S208-T026",
+  "area": "invoices",
+  "text": "Generated invoices look wrong. This is urgent for us. Detail from our side: tax registration not added for the region."
+ },
+ {
+  "id": "S208-T027",
+  "area": "settlements",
+  "text": "Settlement problem this week. This is urgent for us. Detail from our side: currency conversion rounds per transaction."
+ },
+ {
+  "id": "S208-T028",
+  "area": "webhooks",
+  "text": "Webhooks are not behaving as expected. Detail from our side: server clock drifts by more than 5 minutes."
+ },
+ {
+  "id": "S208-T029",
+  "area": "settlements",
+  "text": "The settlement does not match what we expected. It worked fine last month. Detail from our side: currency conversion rounds per transaction."
+ },
+ {
+  "id": "S208-T030",
+  "area": "refunds",
+  "text": "We cannot refund a customer. It worked fine last month. Detail from our side: available balance is below the refund amount."
+ },
+ {
+  "id": "S208-T031",
+  "area": "payouts",
+  "text": "Our payout has not arrived as expected. This is urgent for us. Detail from our side: balance below the minimum payout amount."
+ },
+ {
+  "id": "S208-T032",
+  "area": "webhooks",
+  "text": "Webhook events look wrong. Our developer checked the logs. Detail from our side: server clock drifts by more than 5 minutes."
+ },
+ {
+  "id": "S208-T033",
+  "area": "payouts",
+  "text": "Something is wrong with our payouts since Friday. We are a small online shop. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S208-T034",
+  "area": "subscriptions",
+  "text": "A subscription behaved unexpectedly. Our developer checked the logs. Detail from our side: no payment method on file at trial end."
+ },
+ {
+  "id": "S208-T035",
+  "area": "webhooks",
+  "text": "Webhooks are not behaving as expected. We use the hosted checkout. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S208-T036",
+  "area": "payouts",
+  "text": "Something is wrong with our payouts since Tuesday. Our developer checked the logs. Detail from our side: account review banner is shown."
+ },
+ {
+  "id": "S208-T037",
+  "area": "payouts",
+  "text": "Something is wrong with our payouts since Monday. Please advise. Detail from our side: balance below the minimum payout amount."
+ },
+ {
+  "id": "S208-T038",
+  "area": "subscriptions",
+  "text": "A customer's subscription billing looks wrong. Detail from our side: no payment method on file at trial end."
+ },
+ {
+  "id": "S208-T039",
+  "area": "currency",
+  "text": "Customer paid an unexpected amount in another currency. It worked fine last month. Detail from our side: presentment currency not enabled on the account."
+ },
+ {
+  "id": "S208-T040",
+  "area": "settlements",
+  "text": "The settlement does not match what we expected. We use the hosted checkout. Detail from our side: currency conversion rounds per transaction."
+ },
+ {
+  "id": "S208-T041",
+  "area": "onboarding",
+  "text": "Onboarding failed for our business. We use the hosted checkout. Detail from our side: business category is restricted."
+ },
+ {
+  "id": "S208-T042",
+  "area": "disputes",
+  "text": "A dispute outcome makes no sense to us. We use the hosted checkout. The dashboard shows reference LG-6110."
+ },
+ {
+  "id": "S208-T043",
+  "area": "payouts",
+  "text": "The payout for this week looks wrong. We use the hosted checkout. Detail from our side: account review banner is shown."
+ },
+ {
+  "id": "S208-T044",
+  "area": "refunds",
+  "text": "Refund attempt failed again. Detail from our side: available balance is below the refund amount."
+ },
+ {
+  "id": "S208-T045",
+  "area": "payouts",
+  "text": "Something is wrong with our payouts since Friday. This is urgent for us. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S208-T046",
+  "area": "settlements",
+  "text": "The settlement does not match what we expected. We are a small online shop. Detail from our side: bank holiday in the settlement currency."
+ },
+ {
+  "id": "S208-T047",
+  "area": "onboarding",
+  "text": "Onboarding failed for our business. This is urgent for us. Detail from our side: uploaded document is unreadable."
+ },
+ {
+  "id": "S208-T048",
+  "area": "refunds",
+  "text": "We cannot refund a customer. It worked fine last month. Detail from our side: available balance is below the refund amount."
+ },
+ {
+  "id": "S208-T049",
+  "area": "settlements",
+  "text": "Settlement problem this week. Please advise. Detail from our side: currency conversion rounds per transaction."
+ },
+ {
+  "id": "S208-T050",
+  "area": "subscriptions",
+  "text": "A subscription behaved unexpectedly. Detail from our side: no payment method on file at trial end."
+ },
+ {
+  "id": "S208-T051",
+  "area": "subscriptions",
+  "text": "A subscription behaved unexpectedly. It worked fine last month. The dashboard shows reference LG-1629."
+ },
+ {
+  "id": "S208-T052",
+  "area": "onboarding",
+  "text": "Our account activation is stuck. We use the hosted checkout. Detail from our side: uploaded document is unreadable."
+ },
+ {
+  "id": "S208-T053",
+  "area": "webhooks",
+  "text": "Webhook events look wrong. Our developer checked the logs. Detail from our side: server clock drifts by more than 5 minutes."
+ },
+ {
+  "id": "S208-T054",
+  "area": "settlements",
+  "text": "Settlement problem this week. It worked fine last month. Detail from our side: currency conversion rounds per transaction."
+ },
+ {
+  "id": "S208-T055",
+  "area": "invoices",
+  "text": "Generated invoices look wrong. Please advise. Detail from our side: tax registration not added for the region."
+ },
+ {
+  "id": "S208-T056",
+  "area": "refunds",
+  "text": "Refund attempt failed again. This is urgent for us. Detail from our side: available balance is below the refund amount."
+ },
+ {
+  "id": "S208-T057",
+  "area": "payouts",
+  "text": "Something is wrong with our payouts since Friday. This is urgent for us. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S208-T058",
+  "area": "settlements",
+  "text": "Settlement problem this week. We use the hosted checkout. Detail from our side: bank holiday in the settlement currency."
+ },
+ {
+  "id": "S208-T059",
+  "area": "refunds",
+  "text": "We cannot refund a customer. It worked fine last month. The dashboard shows reference LG-9557."
+ },
+ {
+  "id": "S208-T060",
+  "area": "disputes",
+  "text": "A dispute outcome makes no sense to us. The dashboard shows reference LG-2529."
+ },
+ {
+  "id": "S208-T061",
+  "area": "api-keys",
+  "text": "Our API calls are failing. Our developer checked the logs. Detail from our side: restricted key lacks the write scope."
+ },
+ {
+  "id": "S208-T062",
+  "area": "webhooks",
+  "text": "Our webhook integration has problems since Tuesday. This is urgent for us. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S208-T063",
+  "area": "payouts",
+  "text": "Our payout has not arrived as expected. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S208-T064",
+  "area": "webhooks",
+  "text": "Our webhook integration has problems since Monday. We use the hosted checkout. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S208-T065",
+  "area": "webhooks",
+  "text": "Webhooks are not behaving as expected. Our developer checked the logs. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S208-T066",
+  "area": "invoices",
+  "text": "A customer complained about an invoice. We use the hosted checkout. Detail from our side: customer locale field is empty."
+ },
+ {
+  "id": "S208-T067",
+  "area": "onboarding",
+  "text": "Our account activation is stuck. We use the hosted checkout. Detail from our side: business category is restricted."
+ },
+ {
+  "id": "S208-T068",
+  "area": "settlements",
+  "text": "The settlement does not match what we expected. It worked fine last month. Detail from our side: currency conversion rounds per transaction."
+ },
+ {
+  "id": "S208-T069",
+  "area": "onboarding",
+  "text": "Our account activation is stuck. We use the hosted checkout. Detail from our side: business category is restricted."
+ },
+ {
+  "id": "S208-T070",
+  "area": "invoices",
+  "text": "Generated invoices look wrong. We are a small online shop. Detail from our side: tax registration not added for the region."
+ },
+ {
+  "id": "S208-T071",
+  "area": "onboarding",
+  "text": "Onboarding failed for our business. Please advise. Detail from our side: uploaded document is unreadable."
+ },
+ {
+  "id": "S208-T072",
+  "area": "invoices",
+  "text": "A customer complained about an invoice. Please advise. Detail from our side: tax registration not added for the region."
+ },
+ {
+  "id": "S208-T073",
+  "area": "webhooks",
+  "text": "Webhook events look wrong. It worked fine last month. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S208-T074",
+  "area": "subscriptions",
+  "text": "A customer's subscription billing looks wrong. The dashboard shows reference LG-1629."
+ },
+ {
+  "id": "S208-T075",
+  "area": "subscriptions",
+  "text": "A subscription behaved unexpectedly. The dashboard shows reference LG-1629."
+ },
+ {
+  "id": "S208-T076",
+  "area": "disputes",
+  "text": "A dispute outcome makes no sense to us. We use the hosted checkout. The dashboard shows reference LG-6110."
+ },
+ {
+  "id": "S208-T077",
+  "area": "subscriptions",
+  "text": "A subscription behaved unexpectedly. The dashboard shows reference LG-1629."
+ },
+ {
+  "id": "S208-T078",
+  "area": "disputes",
+  "text": "A dispute outcome makes no sense to us. Our developer checked the logs. The dashboard shows reference LG-2529."
+ },
+ {
+  "id": "S208-T079",
+  "area": "refunds",
+  "text": "A refund did not go through. This is urgent for us. Detail from our side: available balance is below the refund amount."
+ },
+ {
+  "id": "S208-T080",
+  "area": "invoices",
+  "text": "A customer complained about an invoice. We are a small online shop. Detail from our side: customer locale field is empty."
+ },
+ {
+  "id": "S208-T081",
+  "area": "subscriptions",
+  "text": "A customer's subscription billing looks wrong. This is urgent for us. The dashboard shows reference LG-5794."
+ },
+ {
+  "id": "S208-T082",
+  "area": "payouts",
+  "text": "Something is wrong with our payouts since Thursday. Our developer checked the logs. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S208-T083",
+  "area": "refunds",
+  "text": "We cannot refund a customer. Our developer checked the logs. The dashboard shows reference LG-9557."
+ },
+ {
+  "id": "S208-T084",
+  "area": "refunds",
+  "text": "Refund attempt failed again. It worked fine last month. Detail from our side: sum of partial refunds would exceed the charge."
+ },
+ {
+  "id": "S208-T085",
+  "area": "webhooks",
+  "text": "Webhooks are not behaving as expected. It worked fine last month. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S208-T086",
+  "area": "api-keys",
+  "text": "API requests are rejected since Tuesday. Detail from our side: old key expired after rotation grace period."
+ },
+ {
+  "id": "S208-T087",
+  "area": "webhooks",
+  "text": "Webhooks are not behaving as expected. Detail from our side: server clock drifts by more than 5 minutes."
+ },
+ {
+  "id": "S208-T088",
+  "area": "subscriptions",
+  "text": "A subscription behaved unexpectedly. We are a small online shop. Detail from our side: no payment method on file at trial end."
+ },
+ {
+  "id": "S208-T089",
+  "area": "api-keys",
+  "text": "API requests are rejected since Thursday. Our developer checked the logs. Detail from our side: restricted key lacks the write scope."
+ },
+ {
+  "id": "S208-T090",
+  "area": "webhooks",
+  "text": "Our webhook integration has problems since Thursday. Our developer checked the logs. Detail from our side: server clock drifts by more than 5 minutes."
+ },
+ {
+  "id": "S208-T091",
+  "area": "webhooks",
+  "text": "Webhooks are not behaving as expected. Please advise. Detail from our side: endpoint was disabled after repeated 500 responses."
+ },
+ {
+  "id": "S208-T092",
+  "area": "currency",
+  "text": "A currency problem at checkout. This is urgent for us. Detail from our side: presentment currency not enabled on the account."
+ },
+ {
+  "id": "S208-T093",
+  "area": "invoices",
+  "text": "Generated invoices look wrong. We use the hosted checkout. Detail from our side: tax registration not added for the region."
+ },
+ {
+  "id": "S208-T094",
+  "area": "invoices",
+  "text": "A customer complained about an invoice. We are a small online shop. Detail from our side: customer locale field is empty."
+ },
+ {
+  "id": "S208-T095",
+  "area": "refunds",
+  "text": "Refund attempt failed again. We use the hosted checkout. Detail from our side: available balance is below the refund amount."
+ },
+ {
+  "id": "S208-T096",
+  "area": "refunds",
+  "text": "We cannot refund a customer. We are a small online shop. Detail from our side: available balance is below the refund amount."
+ },
+ {
+  "id": "S208-T097",
+  "area": "webhooks",
+  "text": "Webhook events look wrong. It worked fine last month. Detail from our side: server clock drifts by more than 5 minutes."
+ },
+ {
+  "id": "S208-T098",
+  "area": "payouts",
+  "text": "Something is wrong with our payouts since Wednesday. It worked fine last month. Detail from our side: balance below the minimum payout amount."
+ },
+ {
+  "id": "S208-T099",
+  "area": "subscriptions",
+  "text": "A customer's subscription billing looks wrong. The dashboard shows reference LG-1629."
+ },
+ {
+  "id": "S208-T100",
+  "area": "subscriptions",
+  "text": "A subscription behaved unexpectedly. It worked fine last month. The dashboard shows reference LG-1629."
+ },
+ {
+  "id": "S208-T101",
+  "area": "onboarding",
+  "text": "Our account activation is stuck. Detail from our side: business category is restricted."
+ },
+ {
+  "id": "S208-T102",
+  "area": "onboarding",
+  "text": "Our account activation is stuck. Detail from our side: business category is restricted."
+ },
+ {
+  "id": "S208-T103",
+  "area": "disputes",
+  "text": "We have a question about a dispute. It worked fine last month. The dashboard shows reference LG-6110."
+ },
+ {
+  "id": "S208-T104",
+  "area": "payouts",
+  "text": "The payout for this week looks wrong. This is urgent for us. Detail from our side: bank returned code R03."
+ },
+ {
+  "id": "S208-T105",
+  "area": "onboarding",
+  "text": "Our account activation is stuck. Detail from our side: business category is restricted."
+ },
+ {
+  "id": "S208-T106",
+  "area": "refunds",
+  "text": "A refund did not go through. We are a small online shop. The dashboard shows reference LG-9557."
+ },
+ {
+  "id": "S208-T107",
+  "area": "onboarding",
+  "text": "Our account activation is stuck. This is urgent for us. Detail from our side: uploaded document is unreadable."
+ },
+ {
+  "id": "S208-T108",
+  "area": "subscriptions",
+  "text": "A customer's subscription billing looks wrong. We are a small online shop. The dashboard shows reference LG-5794."
+ },
+ {
+  "id": "S208-T109",
+  "area": "payouts",
+  "text": "Our payout has not arrived as expected. It worked fine last month. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S208-T110",
+  "area": "subscriptions",
+  "text": "A customer's subscription billing looks wrong. Our developer checked the logs. The dashboard shows reference LG-1629."
+ },
+ {
+  "id": "S208-T111",
+  "area": "subscriptions",
+  "text": "A customer's subscription billing looks wrong. Our developer checked the logs. The dashboard shows reference LG-1629."
+ },
+ {
+  "id": "S208-T112",
+  "area": "disputes",
+  "text": "We have a question about a dispute. This is urgent for us. The dashboard shows reference LG-2529."
+ },
+ {
+  "id": "S208-T113",
+  "area": "payouts",
+  "text": "Our payout has not arrived as expected. It worked fine last month. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S208-T114",
+  "area": "onboarding",
+  "text": "Onboarding failed for our business. Please advise. Detail from our side: uploaded document is unreadable."
+ },
+ {
+  "id": "S208-T115",
+  "area": "subscriptions",
+  "text": "A subscription behaved unexpectedly. We use the hosted checkout. The dashboard shows reference LG-1629."
+ },
+ {
+  "id": "S208-T116",
+  "area": "payouts",
+  "text": "Something is wrong with our payouts since Friday. Detail from our side: account review banner is shown."
+ },
+ {
+  "id": "S208-T117",
+  "area": "disputes",
+  "text": "We have a question about a dispute. We are a small online shop. The dashboard shows reference LG-2529."
+ },
+ {
+  "id": "S208-T118",
+  "area": "payouts",
+  "text": "Something is wrong with our payouts since Thursday. We are a small online shop. Detail from our side: bank returned code R03."
+ },
+ {
+  "id": "S208-T119",
+  "area": "onboarding",
+  "text": "Onboarding failed for our business. We are a small online shop. Detail from our side: business category is restricted."
+ },
+ {
+  "id": "S208-T120",
+  "area": "refunds",
+  "text": "A refund did not go through. Our developer checked the logs. Detail from our side: available balance is below the refund amount."
+ },
+ {
+  "id": "S208-T121",
+  "area": "subscriptions",
+  "text": "A customer's subscription billing looks wrong. It worked fine last month. The dashboard shows reference LG-1629."
+ },
+ {
+  "id": "S208-T122",
+  "area": "currency",
+  "text": "Customer paid an unexpected amount in another currency. Please advise. Detail from our side: presentment currency not enabled on the account."
+ },
+ {
+  "id": "S208-T123",
+  "area": "disputes",
+  "text": "A dispute outcome makes no sense to us. This is urgent for us. The dashboard shows reference LG-2529."
+ },
+ {
+  "id": "S208-T124",
+  "area": "refunds",
+  "text": "Refund attempt failed again. Please advise. Detail from our side: available balance is below the refund amount."
+ },
+ {
+  "id": "S208-T125",
+  "area": "payouts",
+  "text": "Our payout has not arrived as expected. Detail from our side: account review banner is shown."
+ },
+ {
+  "id": "S208-T126",
+  "area": "refunds",
+  "text": "A refund did not go through. Detail from our side: available balance is below the refund amount."
+ },
+ {
+  "id": "S208-T127",
+  "area": "onboarding",
+  "text": "Onboarding failed for our business. Detail from our side: uploaded document is unreadable."
+ },
+ {
+  "id": "S208-T128",
+  "area": "api-keys",
+  "text": "Our API calls are failing. This is urgent for us. Detail from our side: old key expired after rotation grace period."
+ },
+ {
+  "id": "S208-T129",
+  "area": "refunds",
+  "text": "We cannot refund a customer. It worked fine last month. The dashboard shows reference LG-9557."
+ },
+ {
+  "id": "S208-T130",
+  "area": "payouts",
+  "text": "Our payout has not arrived as expected. Our developer checked the logs. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S208-T131",
+  "area": "payouts",
+  "text": "The payout for this week looks wrong. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S208-T132",
+  "area": "disputes",
+  "text": "A dispute outcome makes no sense to us. Please advise. The dashboard shows reference LG-6110."
+ },
+ {
+  "id": "S208-T133",
+  "area": "onboarding",
+  "text": "Our account activation is stuck. Detail from our side: uploaded document is unreadable."
+ },
+ {
+  "id": "S208-T134",
+  "area": "payouts",
+  "text": "The payout for this week looks wrong. Our developer checked the logs. Detail from our side: account review banner is shown."
+ },
+ {
+  "id": "S208-T135",
+  "area": "onboarding",
+  "text": "Onboarding failed for our business. We are a small online shop. Detail from our side: uploaded document is unreadable."
+ },
+ {
+  "id": "S208-T136",
+  "area": "webhooks",
+  "text": "Webhook events look wrong. This is urgent for us. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S208-T137",
+  "area": "disputes",
+  "text": "We have a question about a dispute. We are a small online shop. The dashboard shows reference LG-2529."
+ },
+ {
+  "id": "S208-T138",
+  "area": "currency",
+  "text": "A currency problem at checkout. This is urgent for us. Detail from our side: rate lock older than 24 hours."
+ },
+ {
+  "id": "S208-T139",
+  "area": "onboarding",
+  "text": "Our account activation is stuck. We use the hosted checkout. Detail from our side: uploaded document is unreadable."
+ },
+ {
+  "id": "S208-T140",
+  "area": "disputes",
+  "text": "A dispute outcome makes no sense to us. Please advise. The dashboard shows reference LG-2529."
+ },
+ {
+  "id": "S208-T141",
+  "area": "onboarding",
+  "text": "Our account activation is stuck. This is urgent for us. Detail from our side: uploaded document is unreadable."
+ },
+ {
+  "id": "S208-T142",
+  "area": "currency",
+  "text": "Customer paid an unexpected amount in another currency. Our developer checked the logs. Detail from our side: presentment currency not enabled on the account."
+ },
+ {
+  "id": "S208-T143",
+  "area": "onboarding",
+  "text": "Our account activation is stuck. Please advise. Detail from our side: uploaded document is unreadable."
+ },
+ {
+  "id": "S208-T144",
+  "area": "refunds",
+  "text": "We cannot refund a customer. Please advise. The dashboard shows reference LG-9557."
+ },
+ {
+  "id": "S208-T145",
+  "area": "payouts",
+  "text": "Something is wrong with our payouts since Thursday. We use the hosted checkout. Detail from our side: account review banner is shown."
+ },
+ {
+  "id": "S208-T146",
+  "area": "webhooks",
+  "text": "Our webhook integration has problems since Thursday. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S208-T147",
+  "area": "disputes",
+  "text": "A dispute outcome makes no sense to us. We use the hosted checkout. The dashboard shows reference LG-2529."
+ },
+ {
+  "id": "S208-T148",
+  "area": "currency",
+  "text": "Customer paid an unexpected amount in another currency. It worked fine last month. Detail from our side: presentment currency not enabled on the account."
+ },
+ {
+  "id": "S208-T149",
+  "area": "currency",
+  "text": "Customer paid an unexpected amount in another currency. Detail from our side: rate lock older than 24 hours."
+ },
+ {
+  "id": "S208-T150",
+  "area": "webhooks",
+  "text": "Our webhook integration has problems since Wednesday. We are a small online shop. Detail from our side: endpoint was disabled after repeated 500 responses."
+ }
+]
