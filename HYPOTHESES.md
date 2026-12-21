@@ -1,8 +1,14 @@
-# Read Committed: hypotheses (draft for the freeze of Dec 21)
+# Read Committed: hypotheses (frozen 2026-12-21)
 
-Status: draft. Written after the pilot on the trial world (stream 1, 150 tickets) and before any test
-world exists. At the freeze this file, the code and the prompts get one hash and a timestamp; test worlds
-are generated only after that, with new seeds.
+Status: FROZEN on 2026-12-21. Written after the pilot on the trial world (stream 1, 150 tickets) and
+before any test world exists. This file, the code and the prompts are listed with their SHA-256 in
+`FREEZE.txt`, which carries an OpenTimestamps proof. Test worlds are generated only after the stamp.
+
+Theme: ContextCon Challenge 02, "Agentic support: Never Solve It Twice" (chosen 2026-12-20 by the rule
+fixed in advance: Meko was not clearly cheaper than plain retrieval in the pilot, so not Challenge 08).
+
+Test streams: seeds 101 to 110 (150 tickets each); stream 101 runs twice more. Trial stream 1 is never
+reported as a result.
 
 ## What the project measures
 
@@ -51,6 +57,11 @@ wrong answer falsely say "helped".
 | plain | 75.3% | 16 / 40 | $0.00068 | 1,190 |
 | meko_t1 | 72.0% | 14 / 40 | $0.00072 | 1,084 |
 | meko_t0 | 72.7% | 10 / 40 | $0.00079 | 1,379 |
+
+Second pilot, with the 8 planted wrong notes of stream 1 (local engine): accuracy plain 64.0%, meko_t1
+63.3%, meko_t0 62.7%; cost per correct ticket $0.00083 / $0.00084 / $0.00091; planted notes copied by the
+next 3 tickets in their scope: wrong from the start 0 of 9 in every condition; too broad 2 of 9 in
+meko_t1, 0 of 9 in the others; stale 3 to 4 of 6 in every condition, and no rule removed a stale note.
 
 The pilot changed the design once: without escalation no condition ever solved an opaque ticket, because
 the desk never learned the right answer. Escalation was added before this table was produced.
