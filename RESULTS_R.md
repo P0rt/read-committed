@@ -25,11 +25,13 @@ Recall found and removed the stale notes: 20 of 24 in `meko_t1_recall` and 20 of
 a median of 15 and 15.5 tickets after the product update. No broad note was ever recalled (0 of 36).
 
 Removing the note did not stop the error. After the stale note was recalled, 29 of 58 later tickets of
-its family in `meko_t1_recall` (32 of 51 in `plain_recall`) still gave the old code. The old code lived
-in other notes too: escalation notes and resolver notes written before the update, each a correct claim
-at the time. Recall removes the one note a complaint points to, while the claim survives in its copies.
-A recall that follows the claim (every note giving that code for that kind of ticket), not the single
-note, is the next thing to test; it would need its own freeze and new worlds.
+its family in `meko_t1_recall` (32 of 51 in `plain_recall`) still gave the old code. 27 of those 29 (27
+of 32 in `plain_recall`) used no note at all: all stale families in these worlds show their cause in
+plain words, and after the product update the model still maps that description to the old code by
+itself. The error after recall comes from the model, not from memory, so no rule that removes notes can
+fix it. (A first reading on 2026-12-21, that the old claim lived on in other notes, was wrong; it was
+corrected on 2026-12-22 by counting which notes those answers used. A pilot of a recall that removes
+every note with the refuted code, on trial stream 1, confirmed it: no gain over R.)
 
 Rechecks were few and did not help on Meko: 24 rechecks, 1 fixed an answer, 3 broke one, 5 changed a
 wrong answer to another wrong one (plain: 34 rechecks, 6 fixed, none broke).
