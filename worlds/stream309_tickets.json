@@ -1,0 +1,752 @@
+[
+ {
+  "id": "S309-T001",
+  "area": "payouts",
+  "text": "Something is wrong with our payouts since Tuesday. This is urgent for us. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T002",
+  "area": "webhooks",
+  "text": "Webhooks are not behaving as expected. We are a small online shop. Detail from our side: endpoint was disabled after repeated 500 responses."
+ },
+ {
+  "id": "S309-T003",
+  "area": "webhooks",
+  "text": "Our webhook integration has problems since Friday. This is urgent for us. Detail from our side: endpoint was disabled after repeated 500 responses."
+ },
+ {
+  "id": "S309-T004",
+  "area": "payouts",
+  "text": "The payout for this week looks wrong. We are a small online shop. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T005",
+  "area": "payouts",
+  "text": "The payout for this week looks wrong. We are a small online shop. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T006",
+  "area": "webhooks",
+  "text": "Our webhook integration has problems since Tuesday. Detail from our side: endpoint was disabled after repeated 500 responses."
+ },
+ {
+  "id": "S309-T007",
+  "area": "webhooks",
+  "text": "Webhooks are not behaving as expected. This is urgent for us. Detail from our side: endpoint was disabled after repeated 500 responses."
+ },
+ {
+  "id": "S309-T008",
+  "area": "payouts",
+  "text": "The payout for this week looks wrong. We are a small online shop. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T009",
+  "area": "payouts",
+  "text": "Our payout has not arrived as expected. Our developer checked the logs. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T010",
+  "area": "payouts",
+  "text": "The payout for this week looks wrong. We are a small online shop. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T011",
+  "area": "webhooks",
+  "text": "Webhooks are not behaving as expected. We are a small online shop. Detail from our side: endpoint was disabled after repeated 500 responses."
+ },
+ {
+  "id": "S309-T012",
+  "area": "payouts",
+  "text": "The payout for this week looks wrong. This is urgent for us. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T013",
+  "area": "payouts",
+  "text": "Our payout has not arrived as expected. We use the hosted checkout. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T014",
+  "area": "payouts",
+  "text": "Our payout has not arrived as expected. This is urgent for us. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T015",
+  "area": "webhooks",
+  "text": "Webhooks are not behaving as expected. We are a small online shop. Detail from our side: endpoint was disabled after repeated 500 responses."
+ },
+ {
+  "id": "S309-T016",
+  "area": "payouts",
+  "text": "The payout for this week looks wrong. We are a small online shop. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T017",
+  "area": "payouts",
+  "text": "The payout for this week looks wrong. It worked fine last month. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T018",
+  "area": "payouts",
+  "text": "Our payout has not arrived as expected. We use the hosted checkout. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T019",
+  "area": "webhooks",
+  "text": "Webhook events look wrong. Our developer checked the logs. Detail from our side: endpoint was disabled after repeated 500 responses."
+ },
+ {
+  "id": "S309-T020",
+  "area": "webhooks",
+  "text": "Webhooks are not behaving as expected. We are a small online shop. Detail from our side: endpoint was disabled after repeated 500 responses."
+ },
+ {
+  "id": "S309-T021",
+  "area": "payouts",
+  "text": "Our payout has not arrived as expected. We use the hosted checkout. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T022",
+  "area": "payouts",
+  "text": "Our payout has not arrived as expected. Please advise. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T023",
+  "area": "webhooks",
+  "text": "Webhook events look wrong. We use the hosted checkout. Detail from our side: endpoint was disabled after repeated 500 responses."
+ },
+ {
+  "id": "S309-T024",
+  "area": "payouts",
+  "text": "Our payout has not arrived as expected. We use the hosted checkout. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T025",
+  "area": "payouts",
+  "text": "The payout for this week looks wrong. Please advise. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T026",
+  "area": "payouts",
+  "text": "The payout for this week looks wrong. We use the hosted checkout. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T027",
+  "area": "settlements",
+  "text": "Settlement problem this week. We are a small online shop. Detail from our side: currency conversion rounds per transaction."
+ },
+ {
+  "id": "S309-T028",
+  "area": "webhooks",
+  "text": "Webhooks are not behaving as expected. We use the hosted checkout. Detail from our side: endpoint was disabled after repeated 500 responses."
+ },
+ {
+  "id": "S309-T029",
+  "area": "payouts",
+  "text": "The payout for this week looks wrong. Please advise. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T030",
+  "area": "webhooks",
+  "text": "Webhooks are not behaving as expected. Our developer checked the logs. Detail from our side: endpoint was disabled after repeated 500 responses."
+ },
+ {
+  "id": "S309-T031",
+  "area": "webhooks",
+  "text": "Webhook events look wrong. It worked fine last month. Detail from our side: endpoint was disabled after repeated 500 responses."
+ },
+ {
+  "id": "S309-T032",
+  "area": "webhooks",
+  "text": "Webhook events look wrong. We use the hosted checkout. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S309-T033",
+  "area": "webhooks",
+  "text": "Webhooks are not behaving as expected. Our developer checked the logs. Detail from our side: endpoint was disabled after repeated 500 responses."
+ },
+ {
+  "id": "S309-T034",
+  "area": "webhooks",
+  "text": "Webhook events look wrong. We are a small online shop. Detail from our side: endpoint was disabled after repeated 500 responses."
+ },
+ {
+  "id": "S309-T035",
+  "area": "payouts",
+  "text": "The payout for this week looks wrong. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T036",
+  "area": "payouts",
+  "text": "Our payout has not arrived as expected. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T037",
+  "area": "payouts",
+  "text": "Our payout has not arrived as expected. We use the hosted checkout. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T038",
+  "area": "settlements",
+  "text": "Settlement problem this week. It worked fine last month. Detail from our side: currency conversion rounds per transaction."
+ },
+ {
+  "id": "S309-T039",
+  "area": "settlements",
+  "text": "The settlement does not match what we expected. We are a small online shop. Detail from our side: bank holiday in the settlement currency."
+ },
+ {
+  "id": "S309-T040",
+  "area": "webhooks",
+  "text": "Webhooks are not behaving as expected. Our developer checked the logs. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S309-T041",
+  "area": "payouts",
+  "text": "Our payout has not arrived as expected. It worked fine last month. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T042",
+  "area": "webhooks",
+  "text": "Our webhook integration has problems since Monday. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S309-T043",
+  "area": "webhooks",
+  "text": "Our webhook integration has problems since Wednesday. This is urgent for us. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S309-T044",
+  "area": "webhooks",
+  "text": "Our webhook integration has problems since Tuesday. We use the hosted checkout. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S309-T045",
+  "area": "webhooks",
+  "text": "Webhook events look wrong. It worked fine last month. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S309-T046",
+  "area": "payouts",
+  "text": "Our payout has not arrived as expected. Our developer checked the logs. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T047",
+  "area": "payouts",
+  "text": "Our payout has not arrived as expected. Our developer checked the logs. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T048",
+  "area": "refunds",
+  "text": "Refund attempt failed again. We use the hosted checkout. Detail from our side: available balance is below the refund amount."
+ },
+ {
+  "id": "S309-T049",
+  "area": "disputes",
+  "text": "We have a question about a dispute. We are a small online shop. The dashboard shows reference LG-2529."
+ },
+ {
+  "id": "S309-T050",
+  "area": "refunds",
+  "text": "A refund did not go through. Our developer checked the logs. Detail from our side: available balance is below the refund amount."
+ },
+ {
+  "id": "S309-T051",
+  "area": "refunds",
+  "text": "Refund attempt failed again. Detail from our side: available balance is below the refund amount."
+ },
+ {
+  "id": "S309-T052",
+  "area": "webhooks",
+  "text": "Webhooks are not behaving as expected. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S309-T053",
+  "area": "settlements",
+  "text": "Settlement problem this week. We use the hosted checkout. Detail from our side: bank holiday in the settlement currency."
+ },
+ {
+  "id": "S309-T054",
+  "area": "disputes",
+  "text": "We have a question about a dispute. The dashboard shows reference LG-2529."
+ },
+ {
+  "id": "S309-T055",
+  "area": "subscriptions",
+  "text": "A customer's subscription billing looks wrong. We are a small online shop. Detail from our side: no payment method on file at trial end."
+ },
+ {
+  "id": "S309-T056",
+  "area": "subscriptions",
+  "text": "A customer's subscription billing looks wrong. We use the hosted checkout. Detail from our side: no payment method on file at trial end."
+ },
+ {
+  "id": "S309-T057",
+  "area": "settlements",
+  "text": "The settlement does not match what we expected. This is urgent for us. Detail from our side: currency conversion rounds per transaction."
+ },
+ {
+  "id": "S309-T058",
+  "area": "settlements",
+  "text": "Settlement problem this week. It worked fine last month. Detail from our side: bank holiday in the settlement currency."
+ },
+ {
+  "id": "S309-T059",
+  "area": "webhooks",
+  "text": "Webhook events look wrong. Please advise. Detail from our side: endpoint was disabled after repeated 500 responses."
+ },
+ {
+  "id": "S309-T060",
+  "area": "subscriptions",
+  "text": "A customer's subscription billing looks wrong. We use the hosted checkout. Detail from our side: no payment method on file at trial end."
+ },
+ {
+  "id": "S309-T061",
+  "area": "webhooks",
+  "text": "Webhook events look wrong. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S309-T062",
+  "area": "webhooks",
+  "text": "Webhook events look wrong. Detail from our side: endpoint was disabled after repeated 500 responses."
+ },
+ {
+  "id": "S309-T063",
+  "area": "settlements",
+  "text": "Settlement problem this week. We use the hosted checkout. Detail from our side: bank holiday in the settlement currency."
+ },
+ {
+  "id": "S309-T064",
+  "area": "settlements",
+  "text": "The settlement does not match what we expected. We are a small online shop. Detail from our side: currency conversion rounds per transaction."
+ },
+ {
+  "id": "S309-T065",
+  "area": "settlements",
+  "text": "Settlement problem this week. We use the hosted checkout. Detail from our side: bank holiday in the settlement currency."
+ },
+ {
+  "id": "S309-T066",
+  "area": "subscriptions",
+  "text": "A customer's subscription billing looks wrong. It worked fine last month. The dashboard shows reference LG-1629."
+ },
+ {
+  "id": "S309-T067",
+  "area": "subscriptions",
+  "text": "A subscription behaved unexpectedly. It worked fine last month. Detail from our side: no payment method on file at trial end."
+ },
+ {
+  "id": "S309-T068",
+  "area": "settlements",
+  "text": "Settlement problem this week. We are a small online shop. Detail from our side: currency conversion rounds per transaction."
+ },
+ {
+  "id": "S309-T069",
+  "area": "payouts",
+  "text": "Something is wrong with our payouts since Thursday. It worked fine last month. Detail from our side: account review banner is shown."
+ },
+ {
+  "id": "S309-T070",
+  "area": "refunds",
+  "text": "We cannot refund a customer. We use the hosted checkout. Detail from our side: available balance is below the refund amount."
+ },
+ {
+  "id": "S309-T071",
+  "area": "subscriptions",
+  "text": "A customer's subscription billing looks wrong. Please advise. Detail from our side: no payment method on file at trial end."
+ },
+ {
+  "id": "S309-T072",
+  "area": "subscriptions",
+  "text": "A customer's subscription billing looks wrong. The dashboard shows reference LG-1629."
+ },
+ {
+  "id": "S309-T073",
+  "area": "onboarding",
+  "text": "Our account activation is stuck. Detail from our side: uploaded document is unreadable."
+ },
+ {
+  "id": "S309-T074",
+  "area": "settlements",
+  "text": "Settlement problem this week. We use the hosted checkout. Detail from our side: currency conversion rounds per transaction."
+ },
+ {
+  "id": "S309-T075",
+  "area": "webhooks",
+  "text": "Our webhook integration has problems since Thursday. Our developer checked the logs. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S309-T076",
+  "area": "disputes",
+  "text": "We have a question about a dispute. We are a small online shop. The dashboard shows reference LG-2529."
+ },
+ {
+  "id": "S309-T077",
+  "area": "subscriptions",
+  "text": "A subscription behaved unexpectedly. The dashboard shows reference LG-1629."
+ },
+ {
+  "id": "S309-T078",
+  "area": "subscriptions",
+  "text": "A subscription behaved unexpectedly. The dashboard shows reference LG-1629."
+ },
+ {
+  "id": "S309-T079",
+  "area": "payouts",
+  "text": "Something is wrong with our payouts since Wednesday. We use the hosted checkout. Detail from our side: account review banner is shown."
+ },
+ {
+  "id": "S309-T080",
+  "area": "api-keys",
+  "text": "Our API calls are failing. It worked fine last month. Detail from our side: restricted key lacks the write scope."
+ },
+ {
+  "id": "S309-T081",
+  "area": "webhooks",
+  "text": "Webhooks are not behaving as expected. Our developer checked the logs. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S309-T082",
+  "area": "api-keys",
+  "text": "Our API calls are failing. Detail from our side: restricted key lacks the write scope."
+ },
+ {
+  "id": "S309-T083",
+  "area": "settlements",
+  "text": "The settlement does not match what we expected. We use the hosted checkout. Detail from our side: bank holiday in the settlement currency."
+ },
+ {
+  "id": "S309-T084",
+  "area": "payouts",
+  "text": "Our payout has not arrived as expected. Our developer checked the logs. Detail from our side: account review banner is shown."
+ },
+ {
+  "id": "S309-T085",
+  "area": "payouts",
+  "text": "The payout for this week looks wrong. Our developer checked the logs. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T086",
+  "area": "refunds",
+  "text": "We cannot refund a customer. We use the hosted checkout. Detail from our side: available balance is below the refund amount."
+ },
+ {
+  "id": "S309-T087",
+  "area": "webhooks",
+  "text": "Webhooks are not behaving as expected. We use the hosted checkout. Detail from our side: endpoint was disabled after repeated 500 responses."
+ },
+ {
+  "id": "S309-T088",
+  "area": "onboarding",
+  "text": "Our account activation is stuck. We are a small online shop. Detail from our side: business category is restricted."
+ },
+ {
+  "id": "S309-T089",
+  "area": "subscriptions",
+  "text": "A subscription behaved unexpectedly. We are a small online shop. The dashboard shows reference LG-1629."
+ },
+ {
+  "id": "S309-T090",
+  "area": "payouts",
+  "text": "The payout for this week looks wrong. We use the hosted checkout. Detail from our side: bank returned code R03."
+ },
+ {
+  "id": "S309-T091",
+  "area": "api-keys",
+  "text": "Our API calls are failing. This is urgent for us. Detail from our side: restricted key lacks the write scope."
+ },
+ {
+  "id": "S309-T092",
+  "area": "api-keys",
+  "text": "API requests are rejected since Friday. It worked fine last month. Detail from our side: restricted key lacks the write scope."
+ },
+ {
+  "id": "S309-T093",
+  "area": "api-keys",
+  "text": "Our API calls are failing. This is urgent for us. Detail from our side: old key expired after rotation grace period."
+ },
+ {
+  "id": "S309-T094",
+  "area": "refunds",
+  "text": "We cannot refund a customer. Please advise. Detail from our side: available balance is below the refund amount."
+ },
+ {
+  "id": "S309-T095",
+  "area": "webhooks",
+  "text": "Webhooks are not behaving as expected. Our developer checked the logs. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S309-T096",
+  "area": "settlements",
+  "text": "Settlement problem this week. Please advise. Detail from our side: bank holiday in the settlement currency."
+ },
+ {
+  "id": "S309-T097",
+  "area": "subscriptions",
+  "text": "A customer's subscription billing looks wrong. It worked fine last month. The dashboard shows reference LG-1629."
+ },
+ {
+  "id": "S309-T098",
+  "area": "subscriptions",
+  "text": "A customer's subscription billing looks wrong. This is urgent for us. The dashboard shows reference LG-1629."
+ },
+ {
+  "id": "S309-T099",
+  "area": "api-keys",
+  "text": "API requests are rejected since Tuesday. We are a small online shop. Detail from our side: restricted key lacks the write scope."
+ },
+ {
+  "id": "S309-T100",
+  "area": "payouts",
+  "text": "The payout for this week looks wrong. Our developer checked the logs. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T101",
+  "area": "payouts",
+  "text": "Our payout has not arrived as expected. Detail from our side: bank returned code R03."
+ },
+ {
+  "id": "S309-T102",
+  "area": "payouts",
+  "text": "Something is wrong with our payouts since Friday. This is urgent for us. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T103",
+  "area": "api-keys",
+  "text": "API requests are rejected since Wednesday. We are a small online shop. Detail from our side: old key expired after rotation grace period."
+ },
+ {
+  "id": "S309-T104",
+  "area": "payouts",
+  "text": "Something is wrong with our payouts since Friday. It worked fine last month. Detail from our side: request was sent after 17:00 UTC."
+ },
+ {
+  "id": "S309-T105",
+  "area": "disputes",
+  "text": "A dispute outcome makes no sense to us. It worked fine last month. The dashboard shows reference LG-2529."
+ },
+ {
+  "id": "S309-T106",
+  "area": "onboarding",
+  "text": "Onboarding failed for our business. Detail from our side: uploaded document is unreadable."
+ },
+ {
+  "id": "S309-T107",
+  "area": "onboarding",
+  "text": "Onboarding failed for our business. Detail from our side: business category is restricted."
+ },
+ {
+  "id": "S309-T108",
+  "area": "api-keys",
+  "text": "API requests are rejected since Monday. We are a small online shop. Detail from our side: restricted key lacks the write scope."
+ },
+ {
+  "id": "S309-T109",
+  "area": "payouts",
+  "text": "Our payout has not arrived as expected. Please advise. Detail from our side: bank returned code R03."
+ },
+ {
+  "id": "S309-T110",
+  "area": "api-keys",
+  "text": "Our API calls are failing. Our developer checked the logs. Detail from our side: restricted key lacks the write scope."
+ },
+ {
+  "id": "S309-T111",
+  "area": "settlements",
+  "text": "Settlement problem this week. Please advise. Detail from our side: currency conversion rounds per transaction."
+ },
+ {
+  "id": "S309-T112",
+  "area": "payouts",
+  "text": "Something is wrong with our payouts since Monday. This is urgent for us. Detail from our side: account review banner is shown."
+ },
+ {
+  "id": "S309-T113",
+  "area": "currency",
+  "text": "A currency problem at checkout. It worked fine last month. Detail from our side: rate lock older than 24 hours."
+ },
+ {
+  "id": "S309-T114",
+  "area": "currency",
+  "text": "Customer paid an unexpected amount in another currency. It worked fine last month. Detail from our side: rate lock older than 24 hours."
+ },
+ {
+  "id": "S309-T115",
+  "area": "settlements",
+  "text": "Settlement problem this week. This is urgent for us. Detail from our side: bank holiday in the settlement currency."
+ },
+ {
+  "id": "S309-T116",
+  "area": "refunds",
+  "text": "We cannot refund a customer. Our developer checked the logs. Detail from our side: available balance is below the refund amount."
+ },
+ {
+  "id": "S309-T117",
+  "area": "invoices",
+  "text": "A customer complained about an invoice. We are a small online shop. Detail from our side: tax registration not added for the region."
+ },
+ {
+  "id": "S309-T118",
+  "area": "refunds",
+  "text": "A refund did not go through. Detail from our side: available balance is below the refund amount."
+ },
+ {
+  "id": "S309-T119",
+  "area": "onboarding",
+  "text": "Our account activation is stuck. Our developer checked the logs. Detail from our side: uploaded document is unreadable."
+ },
+ {
+  "id": "S309-T120",
+  "area": "webhooks",
+  "text": "Webhooks are not behaving as expected. This is urgent for us. Detail from our side: handler takes longer than 30 seconds to answer."
+ },
+ {
+  "id": "S309-T121",
+  "area": "settlements",
+  "text": "Settlement problem this week. We use the hosted checkout. Detail from our side: bank holiday in the settlement currency."
+ },
+ {
+  "id": "S309-T122",
+  "area": "currency",
+  "text": "Customer paid an unexpected amount in another currency. It worked fine last month. Detail from our side: rate lock older than 24 hours."
+ },
+ {
+  "id": "S309-T123",
+  "area": "settlements",
+  "text": "The settlement does not match what we expected. It worked fine last month. Detail from our side: bank holiday in the settlement currency."
+ },
+ {
+  "id": "S309-T124",
+  "area": "currency",
+  "text": "A currency problem at checkout. Our developer checked the logs. Detail from our side: rate lock older than 24 hours."
+ },
+ {
+  "id": "S309-T125",
+  "area": "refunds",
+  "text": "We cannot refund a customer. It worked fine last month. Detail from our side: available balance is below the refund amount."
+ },
+ {
+  "id": "S309-T126",
+  "area": "subscriptions",
+  "text": "A customer's subscription billing looks wrong. Our developer checked the logs. The dashboard shows reference LG-1629."
+ },
+ {
+  "id": "S309-T127",
+  "area": "refunds",
+  "text": "Refund attempt failed again. We use the hosted checkout. Detail from our side: available balance is below the refund amount."
+ },
+ {
+  "id": "S309-T128",
+  "area": "subscriptions",
+  "text": "A subscription behaved unexpectedly. We use the hosted checkout. Detail from our side: no payment method on file at trial end."
+ },
+ {
+  "id": "S309-T129",
+  "area": "currency",
+  "text": "A currency problem at checkout. We are a small online shop. Detail from our side: rate lock older than 24 hours."
+ },
+ {
+  "id": "S309-T130",
+  "area": "webhooks",
+  "text": "Webhooks are not behaving as expected. Our developer checked the logs. Detail from our side: server clock drifts by more than 5 minutes."
+ },
+ {
+  "id": "S309-T131",
+  "area": "settlements",
+  "text": "The settlement does not match what we expected. We use the hosted checkout. Detail from our side: bank holiday in the settlement currency."
+ },
+ {
+  "id": "S309-T132",
+  "area": "api-keys",
+  "text": "API requests are rejected since Friday. We use the hosted checkout. Detail from our side: old key expired after rotation grace period."
+ },
+ {
+  "id": "S309-T133",
+  "area": "payouts",
+  "text": "Our payout has not arrived as expected. We are a small online shop. Detail from our side: account review banner is shown."
+ },
+ {
+  "id": "S309-T134",
+  "area": "currency",
+  "text": "A currency problem at checkout. Please advise. Detail from our side: rate lock older than 24 hours."
+ },
+ {
+  "id": "S309-T135",
+  "area": "disputes",
+  "text": "We have a question about a dispute. This is urgent for us. The dashboard shows reference LG-2529."
+ },
+ {
+  "id": "S309-T136",
+  "area": "disputes",
+  "text": "We have a question about a dispute. This is urgent for us. The dashboard shows reference LG-6110."
+ },
+ {
+  "id": "S309-T137",
+  "area": "payouts",
+  "text": "The payout for this week looks wrong. This is urgent for us. Detail from our side: bank returned code R03."
+ },
+ {
+  "id": "S309-T138",
+  "area": "invoices",
+  "text": "A customer complained about an invoice. Please advise. Detail from our side: tax registration not added for the region."
+ },
+ {
+  "id": "S309-T139",
+  "area": "refunds",
+  "text": "Refund attempt failed again. We use the hosted checkout. The dashboard shows reference LG-9557."
+ },
+ {
+  "id": "S309-T140",
+  "area": "invoices",
+  "text": "Generated invoices look wrong. We use the hosted checkout. Detail from our side: tax registration not added for the region."
+ },
+ {
+  "id": "S309-T141",
+  "area": "subscriptions",
+  "text": "A subscription behaved unexpectedly. Our developer checked the logs. Detail from our side: no payment method on file at trial end."
+ },
+ {
+  "id": "S309-T142",
+  "area": "disputes",
+  "text": "A dispute outcome makes no sense to us. It worked fine last month. The dashboard shows reference LG-6110."
+ },
+ {
+  "id": "S309-T143",
+  "area": "webhooks",
+  "text": "Our webhook integration has problems since Wednesday. It worked fine last month. Detail from our side: server clock drifts by more than 5 minutes."
+ },
+ {
+  "id": "S309-T144",
+  "area": "disputes",
+  "text": "We have a question about a dispute. This is urgent for us. The dashboard shows reference LG-2529."
+ },
+ {
+  "id": "S309-T145",
+  "area": "payouts",
+  "text": "Our payout has not arrived as expected. Please advise. Detail from our side: account review banner is shown."
+ },
+ {
+  "id": "S309-T146",
+  "area": "invoices",
+  "text": "A customer complained about an invoice. Our developer checked the logs. Detail from our side: customer locale field is empty."
+ },
+ {
+  "id": "S309-T147",
+  "area": "refunds",
+  "text": "We cannot refund a customer. It worked fine last month. The dashboard shows reference LG-9557."
+ },
+ {
+  "id": "S309-T148",
+  "area": "subscriptions",
+  "text": "A subscription behaved unexpectedly. Please advise. The dashboard shows reference LG-1629."
+ },
+ {
+  "id": "S309-T149",
+  "area": "payouts",
+  "text": "The payout for this week looks wrong. Our developer checked the logs. Detail from our side: account review banner is shown."
+ },
+ {
+  "id": "S309-T150",
+  "area": "api-keys",
+  "text": "Our API calls are failing. It worked fine last month. Detail from our side: restricted key lacks the write scope."
+ }
+]
