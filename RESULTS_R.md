@@ -26,7 +26,7 @@ a median of 15 and 15.5 tickets after the product update. No broad note was ever
 
 Removing the note did not stop the error. After the stale note was recalled, 29 of 58 later tickets of
 its family in `meko_t1_recall` (32 of 51 in `plain_recall`) still gave the old code. 27 of those 29 (27
-of 32 in `plain_recall`) used no note at all: all stale families in these worlds show their cause in
+of 32 in `plain_recall`) used no note at all. All 27 are tickets that show their cause in
 plain words, and after the product update the model still maps that description to the old code by
 itself. The error after recall comes from the model, not from memory, so no rule that removes notes can
 fix it. (A first reading on 2026-12-21, that the old claim lived on in other notes, was wrong; it was
