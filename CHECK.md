@@ -40,7 +40,7 @@ have no reply yet. Those customers may be holding the wrong fix right now.
 Scored on our own runs with recall off (24 runs of 150 tickets per world set; customer replies drawn
 again with the runs' noise: 30% silent, 10% false "helped"). `python3 -m rc.check_eval FILES`.
 
-| | Worlds 201-210 (the `mixed` rule was added after this score) | Worlds 301-310 |
+| | Worlds 201-210 (development: `mixed` was designed on these) | Worlds 301-310 (scored once, after) |
 |---|---|---|
 | Planted stale notes flagged | 32 of 41 | 37 of 41 |
 | Flagged notes that were in fact wrong for most of their uses | 108 of 130 | 136 of 155 |
