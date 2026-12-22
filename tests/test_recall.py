@@ -27,3 +27,13 @@ def test_same_first_answers_until_first_recall():
         off, on = run("plain", d), run("plain_recall", d)
         first = min(r["at"] for r in on["recalls"])
         assert [r["code"] for r in off["tickets"][:first]] == [r["code"] for r in on["tickets"][:first]]
+
+
+def test_warn_variant_runs_with_stub():
+    with tempfile.TemporaryDirectory() as d:
+        subprocess.run([sys.executable, "-m", "rc.recall2", "--cond", "plain_warn", "--stream", "1", "--n", "150",
+                        "--opaque", "0.2", "--wrong", "--llm", "stub", "--out", d], cwd=ROOT, check=True,
+                       capture_output=True)
+        f = [x for x in os.listdir(d) if x.startswith("plain_warn_s")][0]
+        s = json.load(open(os.path.join(d, f)))["summary"]
+        assert s["cond"] == "plain_warn" and s["experiment"] == "R2" and s["recalls"] > 0
