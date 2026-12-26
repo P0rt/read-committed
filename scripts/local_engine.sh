@@ -7,7 +7,7 @@
 set -u
 NAME=$1; SOCK=$2; PORT=${3:-17801}
 SB=/var/lib/meko-sandbox
-APP=$SB/app/1.20261123.1/meko-1.20261123.1
+APP=$SB/app/1.20261207.0/meko-1.20261207.0
 HERE=$(cd "$(dirname "$0")" && pwd)
 
 cleanup() { pkill -TERM -u mekosb 2>/dev/null; sleep 2; pkill -KILL -u mekosb 2>/dev/null; rm -f "$SOCK"; }
